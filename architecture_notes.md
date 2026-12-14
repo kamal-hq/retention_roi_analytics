@@ -20,7 +20,7 @@
                   v
 +-----------------------------------+
 | Phase 2: Hand-Written SQL Schema  |
-| (SQLite / DuckDB Star Schema)     |
+| (SQLite Star Schema)               |
 | - fact_orders, fact_items         |
 | - dim_customer, dim_product,      |
 |   dim_date, dim_seller            |
@@ -85,6 +85,6 @@ retention_roi_analytics/
 ## 4. Architecture Decision Records (ADR)
 | ID | Decision | Status | Chosen Option & Rationale |
 | --- | --- | --- | --- |
-| ADR-001 | Public relational e-commerce dataset & license | Open | Candidate: Olist Brazilian E-Commerce (verify license first); optional UCI Online Retail II cross-check. |
-| ADR-002 | Local SQL engine (SQLite vs. DuckDB) | Open | Evaluate Power BI connector compatibility on Windows + SQL window function support. |
-| ADR-003 | Phase 6 AI memo assist | Open | Decide whether to draft memo purely manually or test P5 fact-ID validator on memo draft. |
+| ADR-001 | Public relational e-commerce dataset & license | Confirmed (2026-12-14) | **Olist Brazilian E-Commerce Public Dataset (Kaggle)** under **CC BY-NC-SA 4.0** (verified). Fits full star schema + delivery/review drivers; raw CSVs gitignored and attributed properly. |
+| ADR-002 | Local SQL engine | Confirmed (2026-12-14) | **SQLite** (`sqlite3 3.49.1` locally, stdlib in CI, full window functions, zero external setup, matches Project 1). |
+| ADR-003 | Phase 6 AI memo assist | Confirmed (2026-12-14) | **Skipped** — 2-page decision memo will be written 100% by hand so Project 3 remains the pure hand-written analytical showcase. |

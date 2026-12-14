@@ -1,13 +1,13 @@
 # Project Memory: `retention_roi_analytics`
 
 ## 1. Current State
-- **Stage:** Repository initialized (Session 0).
-- **Next Action:** Phase 0 — Confirm public relational e-commerce dataset + license (e.g., Olist; optional UCI Online Retail II cross-check) and choose local SQL engine (SQLite vs. DuckDB).
+- **Stage:** Phase 0 complete (Session 1).
+- **Next Action:** Phase 1 (Frame & Audit) — Download the 9 Olist CSVs into `data/raw/`, run `python -m src.audit` and `python -m src.load_raw`, and complete `docs/data_dictionary.md`.
 
 ## 2. Open Decisions
-- [ ] **Dataset & License (ADR-001):** Verify exact license and availability of Olist Brazilian E-Commerce (and optionally UCI Online Retail II) before writing ETL code.
-- [ ] **SQL Engine (ADR-002):** Select SQLite or DuckDB based on Power BI integration on Windows and window-function ergonomics.
-- [ ] **Phase 6 AI Memo Assist (ADR-003):** Decide whether to include fact-ID AI memo drafting or write the 2-page decision memo completely by hand.
+- [x] **Dataset & License (ADR-001):** Confirmed Olist Brazilian E-Commerce (Kaggle, **CC BY-NC-SA 4.0**). Raw CSVs excluded from git; attribution included.
+- [x] **SQL Engine (ADR-002):** Confirmed **SQLite** (`sqlite3 3.49.1` locally, stdlib in CI).
+- [x] **Phase 6 AI Memo Assist (ADR-003):** **Skipped** — write the 2-page decision memo 100% by hand.
 - [ ] **Optional TriSyn Extension:** Check if any TriSyn Media client permits anonymized campaign data (strictly optional; do not delay core completion).
 
 ## 3. Confirmed Decisions Log
@@ -15,7 +15,9 @@
 
 | Date | Decision | Rationale |
 | --- | --- | --- |
-| — | — | — |
+| 2026-12-14 | **ADR-001:** Olist Brazilian E-Commerce (CC BY-NC-SA 4.0) | Verified CC BY-NC-SA 4.0 allows non-commercial portfolio analysis with attribution; includes orders, items, payments, reviews, and delivery timestamps needed for star schema and repeat-purchase drivers. |
+| 2026-12-14 | **ADR-002:** SQLite (`sqlite3`) | Already built into Python 3.12 (`3.49.1`), supports SQL window functions, requires zero external install, and aligns with Project 1. |
+| 2026-12-14 | **ADR-003:** Skip Phase 6 AI memo assist | Keeps Project 3 as a 100% hand-written analytical and decision-memo showcase. |
 
 ## 4. Lessons Carried Forward (from Projects 1 & 5)
 1. **Check domain anomalies before trusting top signals:** In Project 1, a stock split faked the top buying signal. Here, watch for duplicate customer IDs vs. unique customer IDs, canceled orders, bundled items, or zero-price test orders before interpreting repeat rates.

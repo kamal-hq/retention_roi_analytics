@@ -1,0 +1,57 @@
+"""Shared paths and expected Olist dataset configuration."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_RAW_DIR = PROJECT_ROOT / "data" / "raw"
+DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "olist.db"
+DEFAULT_AUDIT_MD_PATH = PROJECT_ROOT / "docs" / "raw_audit_summary.md"
+
+
+@dataclass(frozen=True)
+class ExpectedOlistTable:
+    """Metadata describing an expected Olist raw CSV and its staging table."""
+
+    filename: str
+    key_columns: tuple[str, ...]
+
+
+EXPECTED_OLIST_FILES: dict[str, ExpectedOlistTable] = {
+    "stg_customers": ExpectedOlistTable(
+        filename="olist_customers_dataset.csv",
+        key_columns=("customer_id",),
+    ),
+    "stg_orders": ExpectedOlistTable(
+        filename="olist_orders_dataset.csv",
+        key_columns=("order_id",),
+    ),
+    "stg_order_items": ExpectedOlistTable(
+        filename="olist_order_items_dataset.csv",
+        key_columns=("order_id", "order_item_id"),
+    ),
+    "stg_order_payments": ExpectedOlistTable(
+        filename="olist_order_payments_dataset.csv",
+        key_columns=("order_id", "payment_sequential"),
+    ),
+    "stg_order_reviews": ExpectedOlistTable(
+        filename="olist_order_reviews_dataset.csv",
+        key_columns=("review_id",),
+    ),
+    "stg_products": ExpectedOlistTable(
+        filename="olist_products_dataset.csv",
+        key_columns=("product_id",),
+    ),
+    "stg_sellers": ExpectedOlistTable(
+        filename="olist_sellers_dataset.csv",
+        key_columns=("seller_id",),
+    ),
+    "stg_geolocation": ExpectedOlistTable(
+        filename="olist_geolocation_dataset.csv",
+        key_columns=("geolocation_zip_code_prefix", "geolocation_lat", "geolocation_lng"),
+    ),
+    "stg_category_translation": ExpectedOlistTable(
+        filename="product_category_name_translation.csv",
+        key_columns=("product_category_name",),
+    ),
+}

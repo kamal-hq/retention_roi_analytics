@@ -1,0 +1,22 @@
+# Raw data and local SQLite databases
+data/raw/*.csv
+data/raw/*.zip
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments & secrets
+.venv/
+venv/
+.env
+.env.*
+
+# OS artifacts
+.DS_Store
+Thumbs.db

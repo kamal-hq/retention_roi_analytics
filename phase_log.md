@@ -5,16 +5,17 @@ Each build phase is time-boxed to **one focused 2–3 hour session**. If blocked
 ## Phase Tracker
 | Phase | Name | Target Sessions | Status | Key Exit Criteria |
 | --- | --- | --- | --- | --- |
-| 0 | Pre-flight & License Verification | 0.5–1 | Not Started | Dataset & license verified; SQL engine chosen; `data/raw` download plan ready. |
+| 0 | Pre-flight & License Verification | 0.5–1 | Done | Dataset & license verified; SQL engine chosen; `data/raw` download plan ready. |
 | 1 | Frame & Audit | 1 | Not Started | Business question framed; KPIs defined; data dictionary, quality checks, and outlier rules documented. |
 | 2 | Model (Hand-Written SQL) | 1–2 | Not Started | Star schema (`fact_orders`, `fact_items`, `dim_*`) built; source totals reconciled. |
 | 3 | Analyze | 2 | Not Started | Cohort retention table/heatmap, RFM, 2nd-purchase funnel, logistic regression (correlational), and churn-risk score complete. |
 | 4 | Economics | 1 | Not Started | Segment LTV + campaign ROI simulator with assumptions sheet, break-even, and sensitivity table complete. |
 | 5 | Deliver | 2 | Not Started | 3-page Power BI dashboard + 2-page decision memo + short walkthrough finished. |
-| 6 | Optional AI Assist | 0–1 | Optional | (If enabled) AI drafts memo from validated fact-IDs; Muhammad edits and owns final prose. |
+| 6 | Optional AI Assist | 0–1 | Skipped (per ADR-003) | (If enabled) AI drafts memo from validated fact-IDs; Muhammad edits and owns final prose. |
 | 7 | Verify & Closeout | 1 | Not Started | Tiny-fixture SQL unit tests passing; 3 manual spot checks verified; CI green; README, interview kit & resume bullet done. |
 
 ## Session Log
 | Session # | Date | Phase | What Was Done | Verification / Next Step |
 | --- | --- | --- | --- | --- |
 | 0 | 2026-12-07 | Init | Created standalone repository with `context.md`, `rules.md`, `design.md`, `architecture_notes.md`, `phase_log.md`, and `memory.md`. | Initial git commit on `main`. Next: Phase 0 dataset license verification & engine choice. |
+| 1 | 2026-12-14 | 0 | Locked ADR-001 (Olist, CC BY-NC-SA 4.0), ADR-002 (SQLite), ADR-003 (Skip Phase 6); scaffolded `.gitignore`, `requirements.txt`, `README.md`, `data/` docs, `docs/data_dictionary.md`, `src/` audit/load plumbing, `tests/test_plumbing.py`, and CI workflow. | Plumbing `pytest` & `python -m src.audit` verified. Next: download Olist CSVs to `data/raw/` and begin Phase 1 (Frame & Audit). |
