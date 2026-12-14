@@ -9,7 +9,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.config import DEFAULT_DB_PATH, DEFAULT_RAW_DIR, EXPECTED_OLIST_FILES
+from src.config import (
+    DEFAULT_DB_PATH,
+    DEFAULT_RAW_DIR,
+    EXPECTED_OLIST_FILES,
+    resolve_csv_path,
+)
 
 
 def load_raw_to_sqlite(
@@ -28,8 +33,8 @@ def load_raw_to_sqlite(
 
     available: list[tuple[str, Path]] = []
     for table_name in selected_names:
-        csv_path = raw_path / EXPECTED_OLIST_FILES[table_name].filename
-        if csv_path.is_file():
+        csv_path = resolve_csv_path(raw_path, EXPECTED_OLIST_FILES[table_name].filename)
+        if csv_path is not None:
             available.append((table_name, csv_path))
 
     if not available:

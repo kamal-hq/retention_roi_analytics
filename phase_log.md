@@ -6,7 +6,7 @@ Each build phase is time-boxed to **one focused 2–3 hour session**. If blocked
 | Phase | Name | Target Sessions | Status | Key Exit Criteria |
 | --- | --- | --- | --- | --- |
 | 0 | Pre-flight & License Verification | 0.5–1 | Done | Dataset & license verified; SQL engine chosen; `data/raw` download plan ready. |
-| 1 | Frame & Audit | 1 | Not Started | Business question framed; KPIs defined; data dictionary, quality checks, and outlier rules documented. |
+| 1 | Frame & Audit | 1 | Done | Business question framed; KPIs defined; data dictionary, quality checks, and outlier rules documented. |
 | 2 | Model (Hand-Written SQL) | 1–2 | Not Started | Star schema (`fact_orders`, `fact_items`, `dim_*`) built; source totals reconciled. |
 | 3 | Analyze | 2 | Not Started | Cohort retention table/heatmap, RFM, 2nd-purchase funnel, logistic regression (correlational), and churn-risk score complete. |
 | 4 | Economics | 1 | Not Started | Segment LTV + campaign ROI simulator with assumptions sheet, break-even, and sensitivity table complete. |
@@ -19,3 +19,4 @@ Each build phase is time-boxed to **one focused 2–3 hour session**. If blocked
 | --- | --- | --- | --- | --- |
 | 0 | 2026-12-07 | Init | Created standalone repository with `context.md`, `rules.md`, `design.md`, `architecture_notes.md`, `phase_log.md`, and `memory.md`. | Initial git commit on `main`. Next: Phase 0 dataset license verification & engine choice. |
 | 1 | 2026-12-14 | 0 | Locked ADR-001 (Olist, CC BY-NC-SA 4.0), ADR-002 (SQLite), ADR-003 (Skip Phase 6); scaffolded `.gitignore`, `requirements.txt`, `README.md`, `data/` docs, `docs/data_dictionary.md`, `src/` audit/load plumbing, `tests/test_plumbing.py`, and CI workflow. | Plumbing `pytest` & `python -m src.audit` verified. Next: download Olist CSVs to `data/raw/` and begin Phase 1 (Frame & Audit). |
+| 2 | 2026-12-14 | 1 | Ran deep Olist audit across all 9 CSVs (`docs/raw_audit_summary.md`), loaded all 9 `stg_*` tables into `data/olist.db`, locked KPI & outlier/cancellation rules in `docs/data_dictionary.md`, updated `.gitignore` and subfolder CSV resolution. | `5/5` pytest passing; control totals captured (`96,478` delivered orders, `93,358` unique customers, `3.00%` repeat rate, `R$ 13,221,498.11` delivered item revenue). Next: Phase 2 hand-written SQL star schema. |

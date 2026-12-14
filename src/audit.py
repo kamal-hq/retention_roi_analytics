@@ -9,7 +9,12 @@ from typing import Any
 
 import pandas as pd
 
-from src.config import DEFAULT_AUDIT_MD_PATH, DEFAULT_RAW_DIR, EXPECTED_OLIST_FILES
+from src.config import (
+    DEFAULT_AUDIT_MD_PATH,
+    DEFAULT_RAW_DIR,
+    EXPECTED_OLIST_FILES,
+    resolve_csv_path,
+)
 
 
 def _inspect_single_table(
@@ -61,8 +66,8 @@ def inspect_raw_dir(raw_dir: Path) -> dict[str, Any]:
     present_count = 0
 
     for table_name, spec in EXPECTED_OLIST_FILES.items():
-        csv_path = raw_path / spec.filename
-        if not csv_path.is_file():
+        csv_path = resolve_csv_path(raw_path, spec.filename)
+        if csv_path is None:
             missing_files.append(spec.filename)
             tables[table_name] = {
                 "exists": False,

@@ -55,3 +55,18 @@ EXPECTED_OLIST_FILES: dict[str, ExpectedOlistTable] = {
         key_columns=("product_category_name",),
     ),
 }
+
+
+def resolve_csv_path(raw_dir: Path, filename: str) -> Path | None:
+    """Locate a CSV directly inside `raw_dir` or one level down in a subfolder."""
+    direct = raw_dir / filename
+    if direct.is_file():
+        return direct
+
+    if raw_dir.is_dir():
+        for child in sorted(p for p in raw_dir.iterdir() if p.is_dir()):
+            nested = child / filename
+            if nested.is_file():
+                return nested
+
+    return None

@@ -1,6 +1,6 @@
 # Raw data and local SQLite databases
-data/raw/*.csv
-data/raw/*.zip
+data/raw/*
+!data/raw/README.md
 data/*.db
 data/*.sqlite
 data/*.sqlite3

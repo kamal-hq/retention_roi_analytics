@@ -132,3 +132,20 @@ def test_load_raw_to_sqlite_loads_tables_and_raises_when_empty(tmp_path: Path) -
             assert actual_rows == expected_rows
     finally:
         conn.close()
+
+
+def test_subfolder_resolution_works_for_nested_dir(tmp_path: Path) -> None:
+    nested_dir = tmp_path / "olistbr"
+    nested_dir.mkdir()
+    _write_synthetic_olist_csvs(nested_dir)
+
+    report = inspect_raw_dir(tmp_path)
+    assert report["present_count"] == 3
+
+    db_path = tmp_path / "nested.db"
+    counts = load_raw_to_sqlite(tmp_path, db_path)
+    assert counts == {
+        "stg_customers": 3,
+        "stg_orders": 3,
+        "stg_order_items": 3,
+    }
