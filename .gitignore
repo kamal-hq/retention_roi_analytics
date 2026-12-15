@@ -1,6 +1,7 @@
-# Raw data and local SQLite databases
+# Raw data, Power BI CSV exports, and local SQLite databases
 data/raw/*
 !data/raw/README.md
+dashboard/exports/
 data/*.db
 data/*.sqlite
 data/*.sqlite3

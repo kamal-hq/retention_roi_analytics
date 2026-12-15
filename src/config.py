@@ -14,6 +14,8 @@ DEFAULT_ANALYSIS_REPORT_PATH = PROJECT_ROOT / "docs" / "phase3_analysis_report.m
 DEFAULT_HEATMAP_PATH = PROJECT_ROOT / "reports" / "figures" / "cohort_retention_heatmap.png"
 DEFAULT_ECONOMICS_REPORT_PATH = PROJECT_ROOT / "docs" / "phase4_economics_report.md"
 DEFAULT_ROI_WORKBOOK_PATH = PROJECT_ROOT / "reports" / "campaign_roi_simulator.xlsx"
+DEFAULT_PBI_EXPORT_DIR = PROJECT_ROOT / "dashboard" / "exports"
+DEFAULT_FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
 STAR_SCHEMA_TABLES: tuple[str, ...] = (
     "dim_date",
