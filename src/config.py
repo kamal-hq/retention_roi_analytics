@@ -9,6 +9,9 @@ DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "olist.db"
 DEFAULT_AUDIT_MD_PATH = PROJECT_ROOT / "docs" / "raw_audit_summary.md"
 DEFAULT_SCHEMA_DIR = PROJECT_ROOT / "sql" / "schema"
 DEFAULT_RECONCILE_MD_PATH = PROJECT_ROOT / "docs" / "reconciliation_report.md"
+DEFAULT_ANALYTICS_SQL_DIR = PROJECT_ROOT / "sql" / "analytics"
+DEFAULT_ANALYSIS_REPORT_PATH = PROJECT_ROOT / "docs" / "phase3_analysis_report.md"
+DEFAULT_HEATMAP_PATH = PROJECT_ROOT / "reports" / "figures" / "cohort_retention_heatmap.png"
 
 STAR_SCHEMA_TABLES: tuple[str, ...] = (
     "dim_date",
@@ -17,6 +20,17 @@ STAR_SCHEMA_TABLES: tuple[str, ...] = (
     "dim_seller",
     "fact_orders",
     "fact_items",
+)
+
+ANALYTICS_MART_TABLES: tuple[str, ...] = (
+    "mart_cohort_retention",
+    "mart_kpi_summary",
+    "mart_rfm_customers",
+    "mart_rfm_segment_summary",
+    "mart_second_purchase_funnel",
+    "mart_reorder_timing_buckets",
+    "mart_first_order_features",
+    "mart_customer_churn_risk",
 )
 
 

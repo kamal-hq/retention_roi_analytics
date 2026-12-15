@@ -1,8 +1,8 @@
 # Project Memory: `retention_roi_analytics`
 
 ## 1. Current State
-- **Stage:** Phase 2 complete (Session 3).
-- **Next Action:** Phase 3 (Analyze) — Cohort retention table & heatmap, RFM segmentation, 2nd-purchase funnel, correlational logistic regression, and churn-risk score.
+- **Stage:** Phase 3 complete (Session 4).
+- **Next Action:** Phase 4 (Campaign Economics & ROI Simulator) — Segment LTV, editable campaign assumptions sheet, break-even uplift threshold, and sensitivity table.
 
 ## 2. Open Decisions
 - [x] **Dataset & License (ADR-001):** Confirmed Olist Brazilian E-Commerce (Kaggle, **CC BY-NC-SA 4.0**). Raw CSVs excluded from git; attribution included.
@@ -33,7 +33,7 @@
 | Metric | Value | How Verified / Notes |
 | --- | --- | --- |
 | Total source orders / revenue reconciled | **PASS (17/17 checks, 0.00 delta)** | `99,441` orders (`R$ 13,591,643.70`); `96,478` delivered (`R$ 13,221,498.11`); 3/3 spot checks & 0 FK violations (`docs/reconciliation_report.md`) |
-| SQL & Python unit tests passing | **8 / 8 passing** (as of Phase 2) | `pytest -v` (`5` plumbing + `3` star-schema/reconciliation tests on self-contained `tmp_path` fixtures) |
-| Repeat-purchase rate / 90-day retention | *Pending* | — |
+| SQL & Python unit tests passing | **11 / 11 passing** (as of Phase 3) | `pytest -v` (`5` plumbing + `3` warehouse + `3` analytics tests on self-contained `tmp_path` fixtures) |
+| Repeat-purchase rate / 90-day retention | **3.00%** repeat (`2,801 / 93,358`); **2.28%** 90d incl. same-day (`1,714 / 75,320`), **1.99%** 90d strict >0d (`1,502 / 75,320`) | `mart_kpi_summary` (`docs/phase3_analysis_report.md`); `853` (`30.45%`) of repeats occur `<24h`; logistic regression `n=92,735`, `ROC-AUC=0.6525`, `Pseudo-R²=0.0304` |
 | ≥3 Sized action recommendations in memo | *Pending* | — |
 | CI status | *Pending* | — |
