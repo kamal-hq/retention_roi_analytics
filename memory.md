@@ -1,8 +1,8 @@
 # Project Memory: `retention_roi_analytics`
 
 ## 1. Current State
-- **Stage:** Phase 3 complete (Session 4).
-- **Next Action:** Phase 4 (Campaign Economics & ROI Simulator) — Segment LTV, editable campaign assumptions sheet, break-even uplift threshold, and sensitivity table.
+- **Stage:** Phase 4 complete (Session 5).
+- **Next Action:** Phase 5 (Deliver) — 2-page decision memo (written by hand with ≥3 sized recommendations), Power BI export & 3-page dashboard build specification + visual charts, and short walkthrough.
 
 ## 2. Open Decisions
 - [x] **Dataset & License (ADR-001):** Confirmed Olist Brazilian E-Commerce (Kaggle, **CC BY-NC-SA 4.0**). Raw CSVs excluded from git; attribution included.
@@ -33,7 +33,8 @@
 | Metric | Value | How Verified / Notes |
 | --- | --- | --- |
 | Total source orders / revenue reconciled | **PASS (17/17 checks, 0.00 delta)** | `99,441` orders (`R$ 13,591,643.70`); `96,478` delivered (`R$ 13,221,498.11`); 3/3 spot checks & 0 FK violations (`docs/reconciliation_report.md`) |
-| SQL & Python unit tests passing | **11 / 11 passing** (as of Phase 3) | `pytest -v` (`5` plumbing + `3` warehouse + `3` analytics tests on self-contained `tmp_path` fixtures) |
+| SQL & Python unit tests passing | **16 / 16 passing** (as of Phase 4) | `pytest -v` (`5` plumbing + `3` warehouse + `3` analytics + `5` economics tests on self-contained `tmp_path` fixtures) |
 | Repeat-purchase rate / 90-day retention | **3.00%** repeat (`2,801 / 93,358`); **2.28%** 90d incl. same-day (`1,714 / 75,320`), **1.99%** 90d strict >0d (`1,502 / 75,320`) | `mart_kpi_summary` (`docs/phase3_analysis_report.md`); `853` (`30.45%`) of repeats occur `<24h`; logistic regression `n=92,735`, `ROC-AUC=0.6525`, `Pseudo-R²=0.0304` |
+| Modeled campaign ROI scenarios | **S1 +59.94% ROI** (0.94 pp BE), **S2 +46.90% ROI** (1.36 pp BE) | Explicitly modeled scenarios (`30%` assumed margin, `R$ 122.89` empirical 2nd+ order AOV) in `docs/phase4_economics_report.md` & `reports/campaign_roi_simulator.xlsx` |
 | ≥3 Sized action recommendations in memo | *Pending* | — |
 | CI status | *Pending* | — |

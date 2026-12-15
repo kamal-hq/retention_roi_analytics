@@ -12,6 +12,8 @@ DEFAULT_RECONCILE_MD_PATH = PROJECT_ROOT / "docs" / "reconciliation_report.md"
 DEFAULT_ANALYTICS_SQL_DIR = PROJECT_ROOT / "sql" / "analytics"
 DEFAULT_ANALYSIS_REPORT_PATH = PROJECT_ROOT / "docs" / "phase3_analysis_report.md"
 DEFAULT_HEATMAP_PATH = PROJECT_ROOT / "reports" / "figures" / "cohort_retention_heatmap.png"
+DEFAULT_ECONOMICS_REPORT_PATH = PROJECT_ROOT / "docs" / "phase4_economics_report.md"
+DEFAULT_ROI_WORKBOOK_PATH = PROJECT_ROOT / "reports" / "campaign_roi_simulator.xlsx"
 
 STAR_SCHEMA_TABLES: tuple[str, ...] = (
     "dim_date",
@@ -31,6 +33,12 @@ ANALYTICS_MART_TABLES: tuple[str, ...] = (
     "mart_reorder_timing_buckets",
     "mart_first_order_features",
     "mart_customer_churn_risk",
+)
+
+ECONOMICS_MART_TABLES: tuple[str, ...] = (
+    "mart_segment_ltv",
+    "mart_campaign_scenarios",
+    "mart_roi_sensitivity",
 )
 
 
