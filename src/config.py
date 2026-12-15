@@ -7,6 +7,17 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_RAW_DIR = PROJECT_ROOT / "data" / "raw"
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "olist.db"
 DEFAULT_AUDIT_MD_PATH = PROJECT_ROOT / "docs" / "raw_audit_summary.md"
+DEFAULT_SCHEMA_DIR = PROJECT_ROOT / "sql" / "schema"
+DEFAULT_RECONCILE_MD_PATH = PROJECT_ROOT / "docs" / "reconciliation_report.md"
+
+STAR_SCHEMA_TABLES: tuple[str, ...] = (
+    "dim_date",
+    "dim_customer",
+    "dim_product",
+    "dim_seller",
+    "fact_orders",
+    "fact_items",
+)
 
 
 @dataclass(frozen=True)
