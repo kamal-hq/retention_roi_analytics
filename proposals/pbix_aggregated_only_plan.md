@@ -1,20 +1,19 @@
 # Proposal: Rebuild `retention_roi_dashboard.pbix` With Aggregated-Only Data (`NEEDS APPROVAL`)
 
-- **Status:** **PROPOSAL ONLY — NOT APPLIED** (existing `dashboard/retention_roi_dashboard.pbix` was intentionally left untouched).
+- **Status:** **PROPOSAL ONLY — NOT APPLIED** (`dashboard/retention_roi_dashboard.pbix` was intentionally left untouched).
+- **Baseline `.pbix` Size:** **`3,551.3 KB`** (`~3.47 MB`)
 - **Owner Contact:** Muhammad Kamal (`muhammad.kamal.hq@gmail.com`)
 - **Date:** 2026-12-20
 
 ## 1. Why This Proposal Exists
-The committed `dashboard/retention_roi_dashboard.pbix` currently embeds `mart_customer_churn_risk.csv`, which contains `93,358` customer-level rows keyed by pseudonymous `customer_unique_id` hashes (zero names, emails, or street addresses). Replacing that table with a pre-aggregated summary removes all individual customer IDs from the committed Power BI file and shrinks the `.pbix` significantly.
+The committed `dashboard/retention_roi_dashboard.pbix` currently embeds `mart_customer_churn_risk.csv`, which contains **`93,358` customer-level rows** keyed by pseudonymous `customer_unique_id` hashes (zero names, emails, or street addresses). Replacing that table with a pre-aggregated summary removes all individual customer IDs from the committed Power BI file and shrinks the `.pbix` dramatically.
 
-## 2. Exact Visuals & Relationships Depending on `customer_unique_id`
-Inspected directly inside `dashboard/retention_roi_dashboard.pbix` (`Report/definition/pages/*/visuals/*/visual.json`):
-- **Page 2 (`Why Customers Leave`) → `donutChart`:** Displays customer count and monetary value grouped by `churn_risk_tier` using `mart_customer_churn_risk[customer_unique_id]` and `mart_customer_churn_risk[monetary_brl]`.
-- **Model relationship (`dashboard/powerbi_blueprint.md`):** `mart_rfm_segment_summary[rfm_segment]` (`1`) → (`*`) `mart_customer_churn_risk[rfm_segment]`.
-- **No other visual in Pages 1 or 3 depends on `customer_unique_id`.**
+---
 
-## 3. Proposed Aggregated Replacement Table (`mart_churn_risk_summary.csv`)
-Add a pre-aggregated SQL mart exported by `src/deliver.py`:
+## 2. Part A — Build the Aggregated Summary Table (Identical Donut Rendering)
+
+### Option 1 (Recommended — Reproducible SQL Mart)
+Add `mart_churn_risk_summary` to `src/deliver.py` (keeping `mart_customer_churn_risk` local inside gitignored `data/olist.db` for offline scoring):
 ```sql
 CREATE TABLE mart_churn_risk_summary AS
 SELECT
@@ -26,19 +25,123 @@ SELECT
 FROM mart_customer_churn_risk
 GROUP BY churn_risk_tier, rfm_segment;
 ```
-- Row count drops from **`93,358` customer-level rows** to **`<= 28` aggregated summary rows** (`4` churn tiers × `7` RFM segments).
-- Zero `customer_unique_id` values remain in `dashboard/exports/mart_churn_risk_summary.csv` or inside the `.pbix`.
+- Exports `dashboard/exports/mart_churn_risk_summary.csv` with **`<= 28` rows** (`4` churn tiers × `7` RFM segments) instead of **`93,358` rows**.
+- Zero `customer_unique_id` column exists in the CSV or `.pbix`.
 
-## 4. Rebuild Steps (If Approved)
-1. Add `mart_churn_risk_summary` to `src/deliver.py` (keep `mart_customer_churn_risk` local inside gitignored `data/olist.db` for offline scoring).
-2. Run `python -m src.deliver` to generate `dashboard/exports/mart_churn_risk_summary.csv`.
-3. Open `dashboard/retention_roi_dashboard.pbix` in Power BI Desktop:
-   - Import `mart_churn_risk_summary.csv`.
-   - Link `mart_rfm_segment_summary[rfm_segment]` (`1`) → (`*`) `mart_churn_risk_summary[rfm_segment]`.
-   - Update **Page 2 → `donutChart`** to use `mart_churn_risk_summary[churn_risk_tier]`, `SUM(customer_count)`, and `SUM(total_monetary_brl)`.
-   - Remove the `mart_customer_churn_risk` query/table from the Power BI model and refresh.
-4. Re-export `dashboard/retention_roi_dashboard.pdf` and `dashboard/screenshots/retention_roi_dashboard_page2.png`.
+### Option 2 (Pure Power BI Desktop — Zero Python Edit)
+1. Open `dashboard/retention_roi_dashboard.pbix` in Power BI Desktop.
+2. Click **Home → Transform data** to open **Power Query Editor**.
+3. In the left **Queries** pane, right-click `mart_customer_churn_risk` → **Reference**.
+4. Right-click the new query → **Rename** → `mart_churn_risk_summary`.
+5. Click **Home → Group By**:
+   - Select **Advanced**.
+   - Add grouping columns: `churn_risk_tier` AND `rfm_segment`.
+   - Add 3 aggregations:
+     - New column `customer_count` | Operation: **Count Rows**
+     - New column `total_monetary_brl` | Operation: **Sum** | Column: `monetary_brl`
+     - New column `avg_churn_risk_score` | Operation: **Average** | Column: `churn_risk_score`
+   - Click **OK**.
+6. Click **Home → Close & Apply**.
 
-## 5. Verification & Rollback Plan
-- **Verification:** Confirm total customer count across `mart_churn_risk_summary` equals exactly `93,358`, total monetary value equals `R$ 13,221,498.11`, and inspecting the `.pbix` zip confirms zero `customer_unique_id` column references.
-- **Rollback:** Revert the commit on the branch (git retains the original `.pbix` snapshot on `main`).
+### Rebind Page 2 Donut Chart So It Renders Identically
+1. Go to **Report View** → click the **Why Customers Leave** page tab (Page 2).
+2. Click the **`donutChart`** visual showing churn risk tiers.
+3. In the **Visualizations → Build visual** pane, replace the fields with:
+   - **Legend:** `mart_churn_risk_summary[churn_risk_tier]`
+   - **Values:** `SUM(mart_churn_risk_summary[customer_count])`
+   - **Tooltips:** `SUM(mart_churn_risk_summary[total_monetary_brl])` and `AVERAGE(mart_churn_risk_summary[avg_churn_risk_score])`
+4. Verify the **slices, totals (`93,358` customers), percentages, legend labels, and colors** match the existing screenshot (`dashboard/screenshots/retention_roi_dashboard_page2.png`).
+
+---
+
+## 3. Part B — Find Every Dependency on `customer_unique_id` (Before Deleting Anything)
+
+### 1. Model View Check (Relationships)
+1. Click the **Model view** icon (left rail, bottom icon).
+2. Click the `mart_customer_churn_risk` table card.
+3. Hover over every line connected to it:
+   - Expected relationship: `mart_rfm_segment_summary[rfm_segment]` (`1`) → (`*`) `mart_customer_churn_risk[rfm_segment]`.
+   - Note any other relationship line if present.
+
+### 2. DAX Query View / Search (Measures, Calculated Columns & Hidden References)
+1. Click the **DAX query view** icon on the left rail (fourth icon).
+2. Paste and click **Run** for these three metadata queries:
+   ```dax
+   EVALUATE
+   FILTER(
+       INFO.MEASURES(),
+       CONTAINSSTRING([Expression], "customer_unique_id")
+           || CONTAINSSTRING([Expression], "mart_customer_churn_risk")
+   )
+   ```
+   ```dax
+   EVALUATE
+   FILTER(
+       INFO.COLUMNS(),
+       CONTAINSSTRING([ExplicitName], "customer_unique_id")
+           || CONTAINSSTRING([Expression], "customer_unique_id")
+           || CONTAINSSTRING([Expression], "mart_customer_churn_risk")
+   )
+   ```
+   ```dax
+   EVALUATE
+   FILTER(
+       INFO.RELATIONSHIPS(),
+       CONTAINSSTRING([FromTableName], "mart_customer_churn_risk")
+           || CONTAINSSTRING([ToTableName], "mart_customer_churn_risk")
+   )
+   ```
+3. Confirm every returned row is either the `customer_unique_id` column itself or the known `rfm_segment` relationship. If any custom DAX measure appears, rewrite it first to reference `SUM(mart_churn_risk_summary[customer_count])`.
+
+### 3. Report View Visual Audit (Pages 1, 2, and 3)
+1. Click **Report view** → open **View → Selection** and **Data** panes.
+2. On each page (**The Problem**, **Why Customers Leave**, **What To Do & ROI**), click every visual and check the **Filters** pane + **Build visual** wells for any `mart_customer_churn_risk` field.
+3. Verified baseline from `.pbix` JSON scan: **only Page 2 (`Why Customers Leave`) → `donutChart`** references `mart_customer_churn_risk` / `customer_unique_id`.
+
+---
+
+## 4. Part C — Safely Remove the Column & Source Table
+1. **Create the new relationship first:** In **Model view**, drag `mart_rfm_segment_summary[rfm_segment]` onto `mart_churn_risk_summary[rfm_segment]` (confirm `1` → `*`, single-direction cross-filter).
+2. **Rebind the Page 2 `donutChart`** (Section 2 above) so zero visuals point to `mart_customer_churn_risk`.
+3. **Delete the old relationship:** In **Model view**, right-click the line between `mart_rfm_segment_summary` and `mart_customer_churn_risk` → **Delete** → confirm.
+4. **Purge the old table from the VertiPaq DataModel:**
+   - Open **Home → Transform data** (**Power Query Editor**).
+   - *(Important: If you used Option 2 Reference earlier, first replace the `Source` step of `mart_churn_risk_summary` with `Csv.Document(File.Contents(...))` or Option 1 SQL mart so it no longer depends on `mart_customer_churn_risk`!)*
+   - In the left **Queries** pane, right-click `mart_customer_churn_risk` → **Delete** → confirm.
+   - Click **Home → Close & Apply**.
+   - *(If keeping any customer-free column instead of deleting the whole table, right-click `customer_unique_id` → **Remove** before Close & Apply.)*
+5. Click **File → Save** and re-export **File → Export → Export to PDF** (`dashboard/retention_roi_dashboard.pdf`) plus a fresh screenshot (`dashboard/screenshots/retention_roi_dashboard_page2.png`).
+
+---
+
+## 5. Part D — Confirm File Shrink, Zero Residual IDs & Rollback
+
+### 1. Compare File Size in PowerShell
+```powershell
+$p = "C:\Users\Asif Computers\Desktop\New Projects\retention_roi_analytics\dashboard\retention_roi_dashboard.pbix"
+"New size KB: $([math]::Round((Get-Item $p).Length / 1KB, 1)) (baseline was 3551.3 KB)"
+```
+Removing `93,358` distinct 32-char hash strings should shrink the `.pbix` substantially (from ~3.5 MB down to under ~1 MB).
+
+### 2. Verify Zero `customer_unique_id` References Remain Inside the `.pbix`
+```powershell
+@'
+import zipfile
+from pathlib import Path
+pbix = Path(r"C:\Users\Asif Computers\Desktop\New Projects\retention_roi_analytics\dashboard\retention_roi_dashboard.pbix")
+with zipfile.ZipFile(pbix) as zf:
+    hits = [n for n in zf.namelist() if b"customer_unique_id" in zf.read(n)]
+print("Files referencing customer_unique_id:", hits)
+'@ | python -
+```
+Expected output: `Files referencing customer_unique_id: []`
+
+### 3. Verify Reconciled Totals
+- Total `SUM(mart_churn_risk_summary[customer_count])` must equal **`93,358`**.
+- Total `SUM(mart_churn_risk_summary[total_monetary_brl])` must equal **`R$ 13,221,498.11`**.
+
+### 4. Rollback Plan
+If anything looks wrong after saving, restore the untouched original snapshot from git:
+```powershell
+git -C "C:\Users\Asif Computers\Desktop\New Projects\retention_roi_analytics" checkout -- dashboard/retention_roi_dashboard.pbix
+```
