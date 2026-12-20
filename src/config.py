@@ -105,3 +105,18 @@ def resolve_csv_path(raw_dir: Path, filename: str) -> Path | None:
                 return nested
 
     return None
+
+
+ALLOWED_SQL_TABLES: frozenset[str] = frozenset(
+    set(EXPECTED_OLIST_FILES.keys())
+    | set(STAR_SCHEMA_TABLES)
+    | set(ANALYTICS_MART_TABLES)
+    | set(ECONOMICS_MART_TABLES)
+)
+
+
+def validate_sql_identifier(table_name: str) -> str:
+    """Allowlist SQL table identifiers before interpolating into SQL statements."""
+    if table_name not in ALLOWED_SQL_TABLES:
+        raise ValueError(f"Disallowed SQL table identifier: {table_name!r}")
+    return table_name

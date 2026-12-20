@@ -449,3 +449,14 @@ def test_build_star_schema_is_idempotent(tmp_path: Path) -> None:
     second = build_star_schema(db_path)
 
     assert first == second
+
+
+def test_validate_sql_identifier_allowlist() -> None:
+    import pytest
+    from src.config import validate_sql_identifier
+
+    assert validate_sql_identifier("fact_orders") == "fact_orders"
+    assert validate_sql_identifier("mart_cohort_retention") == "mart_cohort_retention"
+    for bad in ("fact_orders; DROP TABLE dim_date", "unknown_table", ""):
+        with pytest.raises(ValueError, match="Disallowed"):
+            validate_sql_identifier(bad)

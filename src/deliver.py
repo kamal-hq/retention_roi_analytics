@@ -23,6 +23,7 @@ from src.config import (
     DEFAULT_FIGURES_DIR,
     DEFAULT_PBI_EXPORT_DIR,
     ECONOMICS_MART_TABLES,
+    validate_sql_identifier,
 )
 
 EXPORT_MART_TABLES: tuple[str, ...] = (
@@ -68,7 +69,7 @@ def export_powerbi_csvs(
             )
 
         for table_name in EXPORT_MART_TABLES:
-            df = pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
+            df = pd.read_sql_query(f"SELECT * FROM {validate_sql_identifier(table_name)}", conn)
             csv_path = out_dir / f"{table_name}.csv"
             df.to_csv(csv_path, index=False)
             counts[csv_path.name] = int(len(df))

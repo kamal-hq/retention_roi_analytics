@@ -25,6 +25,7 @@ from src.config import (
     DEFAULT_DB_PATH,
     DEFAULT_HEATMAP_PATH,
     STAR_SCHEMA_TABLES,
+    validate_sql_identifier,
 )
 
 SQL_ANALYTICS_TABLES: tuple[str, ...] = (
@@ -76,7 +77,7 @@ def run_analytics_sql(
         counts: dict[str, int] = {}
         for table_name in SQL_ANALYTICS_TABLES:
             counts[table_name] = int(
-                conn.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
+                conn.execute(f"SELECT COUNT(*) FROM {validate_sql_identifier(table_name)}").fetchone()[0]
             )
         conn.commit()
     finally:

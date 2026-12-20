@@ -7,7 +7,12 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from src.config import DEFAULT_DB_PATH, DEFAULT_SCHEMA_DIR, STAR_SCHEMA_TABLES
+from src.config import (
+    DEFAULT_DB_PATH,
+    DEFAULT_SCHEMA_DIR,
+    STAR_SCHEMA_TABLES,
+    validate_sql_identifier,
+)
 
 REQUIRED_STAGING_TABLES: tuple[str, ...] = (
     "stg_customers",
@@ -57,7 +62,7 @@ def build_star_schema(
 
         conn.execute("PRAGMA foreign_keys = ON;")
         for table_name in reversed(STAR_SCHEMA_TABLES):
-            conn.execute(f"DROP TABLE IF EXISTS {table_name};")
+            conn.execute(f"DROP TABLE IF EXISTS {validate_sql_identifier(table_name)};")
         conn.commit()
 
         for sql_file in sql_files:
@@ -74,7 +79,7 @@ def build_star_schema(
         counts: dict[str, int] = {}
         for table_name in STAR_SCHEMA_TABLES:
             counts[table_name] = int(
-                conn.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
+                conn.execute(f"SELECT COUNT(*) FROM {validate_sql_identifier(table_name)}").fetchone()[0]
             )
         conn.commit()
     finally:
