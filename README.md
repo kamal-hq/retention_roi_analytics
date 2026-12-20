@@ -11,7 +11,7 @@ This project pairs a reconciled 6-table SQLite star schema, hand-structured SQL 
 ---
 
 ## Project Status
-- **Stage:** **Complete (`v1.0.0`)** — Phases 0–5 & 7 verified locally; GitHub Actions CI configured; ready for Power BI Desktop `.pbix` assembly via [dashboard/powerbi_blueprint.md](dashboard/powerbi_blueprint.md).
+- **Stage:** **Complete (`v1.0.0`)** — Phases 0–5 & 7 verified locally (`17/17` pytest passing); 3-page Power BI Desktop dashboard (`.pbix`), PDF export, and screenshots included; GitHub Actions CI configured.
 
 ---
 
@@ -59,7 +59,8 @@ Using empirical 2nd+ order AOV (**`R$ 122.89`**) and an explicit **`30%` assumed
 ## Key Deliverables & Visuals
 - **Executive Decision Memo:** [docs/decision_memo.md](docs/decision_memo.md)
 - **Live-Formula ROI Simulator:** [reports/campaign_roi_simulator.xlsx](reports/campaign_roi_simulator.xlsx)
-- **Power BI 3-Page Blueprint:** [dashboard/powerbi_blueprint.md](dashboard/powerbi_blueprint.md)
+- **Power BI 3-Page Dashboard:** [dashboard/retention_roi_dashboard.pbix](dashboard/retention_roi_dashboard.pbix) · [dashboard/retention_roi_dashboard.pdf](dashboard/retention_roi_dashboard.pdf) · [Blueprint](dashboard/powerbi_blueprint.md)
+- **Power BI Screenshots:** [Page 1 — The Problem](dashboard/screenshots/retention_roi_dashboard_page1.png) · [Page 2 — Why Customers Leave](dashboard/screenshots/retention_roi_dashboard_page2.png) · [Page 3 — What To Do & ROI](dashboard/screenshots/retention_roi_dashboard_page3.png)
 - **Walkthrough & Interview Kit:** [docs/walkthrough_and_interview_kit.md](docs/walkthrough_and_interview_kit.md)
 - **Figures:** [cohort_retention_heatmap.png](reports/figures/cohort_retention_heatmap.png) · [page1_cohort_retention_and_timing.png](reports/figures/page1_cohort_retention_and_timing.png) · [page2_funnel_and_drivers.png](reports/figures/page2_funnel_and_drivers.png) · [page3_rfm_ltv_and_roi.png](reports/figures/page3_rfm_ltv_and_roi.png)
 
@@ -92,4 +93,4 @@ python -m pytest -v
 1. **Correlation ≠ Causation:** Logistic regression results are observational associations on historical 2016–2018 orders (`Pseudo-R² = 0.0304`, `ROC-AUC = 0.6525`); actual retention uplift requires the recommended 10% randomized holdout A/B test.
 2. **Modeled Economics Assumptions:** Olist does not include product COGS, fulfillment overhead, or ad/CRM tooling costs; the `30%` gross margin, contact costs, discounts, and uplift rates are explicit scenario inputs, not empirical measurements.
 3. **Split-Checkout Noise:** `30.45%` of repeat orders occur within `<24h`, likely reflecting multi-seller cart splitting rather than genuine repeat visits; true `>24h` retention (`2.09%`) is lower than headline frequency counts suggest.
-4. **Public Historical Scope & Local Power BI Assembly:** Data reflects a 2016–2018 Brazilian marketplace cohort; Power BI CSVs and blueprint are generated automatically, while `.pbix` assembly runs locally in Windows Power BI Desktop.
+4. **Public Historical Scope & Local Power BI Assembly:** Data reflects a 2016–2018 Brazilian marketplace cohort; the assembled `.pbix`, PDF export, and screenshots are committed alongside the blueprint and CSV export script (`dashboard/exports/` remains gitignored to avoid committing raw 93k-row CSVs).
