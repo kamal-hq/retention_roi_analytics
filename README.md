@@ -85,7 +85,8 @@ python -m pytest -v
 
 ## Dataset & Attribution
 - **Dataset:** Brazilian E-Commerce Public Dataset by Olist (Kaggle: `olistbr/brazilian-ecommerce`).
-- **License:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution-NonCommercial-ShareAlike 4.0 International). Raw CSV files and local SQLite databases are not redistributed in this repository.
+- **License:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution-NonCommercial-ShareAlike 4.0 International) — applies to both the dataset and derived outputs. Raw CSV files, SQLite databases, and `dashboard/exports/` are **not included** in this repository.
+- **Compliance & Audit Docs:** [Privacy Policy](docs/compliance/privacy_policy.md) · [Terms of Service](docs/compliance/terms_of_service.md) · [Licenses & Attribution](docs/compliance/licenses_and_attribution.md) · [PBIX Aggregation Proposal](proposals/pbix_aggregated_only_plan.md) · [Security Audit](SECURITY_AUDIT.md)
 
 ---
 
