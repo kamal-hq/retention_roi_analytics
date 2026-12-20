@@ -114,16 +114,38 @@ GROUP BY churn_risk_tier, rfm_segment;
 
 ---
 
-## 5. Part D — Confirm File Shrink, Zero Residual IDs & Rollback
+## 5. Part D — Authoritative Verification Checks & Rollback
 
-### 1. Compare File Size in PowerShell
+### 1. Primary Check — File Size vs. `3,551.3 KB` Baseline
 ```powershell
 $p = "C:\Users\Asif Computers\Desktop\New Projects\retention_roi_analytics\dashboard\retention_roi_dashboard.pbix"
 "New size KB: $([math]::Round((Get-Item $p).Length / 1KB, 1)) (baseline was 3551.3 KB)"
 ```
-Removing `93,358` distinct 32-char hash strings should shrink the `.pbix` substantially (from ~3.5 MB down to under ~1 MB).
+Removing `93,358` distinct 32-char hash strings should shrink the `.pbix` substantially relative to the **`3,551.3 KB`** baseline.
 
-### 2. Verify Zero `customer_unique_id` References Remain Inside the `.pbix`
+### 2. Primary Check — Row Counts per Table in Power BI Desktop Data View
+1. Open the saved `.pbix` in Power BI Desktop and click **Table / Data view** (left rail, second icon).
+2. Click every table in the right **Data** pane and record its row count shown in the bottom-left status bar:
+   - `mart_customer_churn_risk` must be **absent** from the list.
+   - `mart_churn_risk_summary` must have **`<= 28` rows** (`4` churn tiers × `7` RFM segments).
+   - Confirm `SUM(mart_churn_risk_summary[customer_count])` = **`93,358`** and `SUM(mart_churn_risk_summary[total_monetary_brl])` = **`R$ 13,221,498.11`**.
+
+### 3. Primary Check — Model View & DAX Column Check
+1. Open **Model view** and inspect every table card: confirm **no `customer_unique_id` column** exists anywhere in the model and no `mart_customer_churn_risk` table remains.
+2. In **DAX query view**, run:
+   ```dax
+   EVALUATE
+   FILTER(
+       INFO.COLUMNS(),
+       CONTAINSSTRING([ExplicitName], "customer_unique_id")
+           || CONTAINSSTRING([Expression], "customer_unique_id")
+   )
+   ```
+   Expected result: **`0` rows returned**.
+
+### 4. Secondary Check Only — Raw `zipfile` Metadata Scan (Compression Limit!)
+> **Important Limit:** Power BI's `DataModel` stream inside a `.pbix` uses **compressed VertiPaq binary storage**. A raw-bytes `zipfile` scan can inspect **uncompressed report visual JSON metadata only** — it **cannot prove** that compressed customer ID rows are absent from `DataModel`. Treat Checks 1–3 above as the authoritative proof.
+
 ```powershell
 @'
 import zipfile
@@ -131,16 +153,12 @@ from pathlib import Path
 pbix = Path(r"C:\Users\Asif Computers\Desktop\New Projects\retention_roi_analytics\dashboard\retention_roi_dashboard.pbix")
 with zipfile.ZipFile(pbix) as zf:
     hits = [n for n in zf.namelist() if b"customer_unique_id" in zf.read(n)]
-print("Files referencing customer_unique_id:", hits)
+print("Uncompressed zip entries mentioning customer_unique_id:", hits)
 '@ | python -
 ```
-Expected output: `Files referencing customer_unique_id: []`
+Expected secondary output: `Uncompressed zip entries mentioning customer_unique_id: []` (note again: proves visual metadata only, not compressed `DataModel`).
 
-### 3. Verify Reconciled Totals
-- Total `SUM(mart_churn_risk_summary[customer_count])` must equal **`93,358`**.
-- Total `SUM(mart_churn_risk_summary[total_monetary_brl])` must equal **`R$ 13,221,498.11`**.
-
-### 4. Rollback Plan
+### 5. Rollback Plan
 If anything looks wrong after saving, restore the untouched original snapshot from git:
 ```powershell
 git -C "C:\Users\Asif Computers\Desktop\New Projects\retention_roi_analytics" checkout -- dashboard/retention_roi_dashboard.pbix
