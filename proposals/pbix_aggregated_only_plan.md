@@ -1,7 +1,7 @@
 # Proposal: Rebuild `retention_roi_dashboard.pbix` With Aggregated-Only Data (`NEEDS APPROVAL`)
 
-- **Status:** **PROPOSAL ONLY — NOT APPLIED** (`dashboard/retention_roi_dashboard.pbix` was intentionally left untouched).
-- **Baseline `.pbix` Size:** **`3,551.3 KB`** (`~3.47 MB`)
+- **Status:** **EXECUTED & VERIFIED (2026-12-21 — `.pbix` shrunk from `3,551.3 KB` to `179.5 KB`, `-94.9%`, `0` uncompressed `customer_unique_id` metadata hits)**
+- **Baseline `.pbix` Size:** **`3,551.3 KB`** (`~3.47 MB`) → **New Size:** **`179.5 KB`** (`-3,371.8 KB`)
 - **Owner Contact:** Muhammad Kamal (`muhammad.kamal.hq@gmail.com`)
 - **Date:** 2026-12-20
 

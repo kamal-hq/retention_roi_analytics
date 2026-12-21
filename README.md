@@ -60,7 +60,7 @@ Using empirical 2nd+ order AOV (**`R$ 122.89`**) and an explicit **`30%` assumed
 - **Executive Decision Memo:** [docs/decision_memo.md](docs/decision_memo.md)
 - **Live-Formula ROI Simulator:** [reports/campaign_roi_simulator.xlsx](reports/campaign_roi_simulator.xlsx)
 - **Power BI 3-Page Dashboard:** [dashboard/retention_roi_dashboard.pbix](dashboard/retention_roi_dashboard.pbix) · [dashboard/retention_roi_dashboard.pdf](dashboard/retention_roi_dashboard.pdf) · [Blueprint](dashboard/powerbi_blueprint.md)
-- **Power BI Screenshots:** [Page 1 — The Problem](dashboard/screenshots/retention_roi_dashboard_page1.png) · [Page 2 — Why Customers Leave](dashboard/screenshots/retention_roi_dashboard_page2.png) · [Page 3 — What To Do & ROI](dashboard/screenshots/retention_roi_dashboard_page3.png)
+- **Power BI Screenshots:** [Page 1 — The Problem](dashboard/screenshots/retention_roi_dashboard_page1.jpg) · [Page 2 — Why Customers Leave](dashboard/screenshots/retention_roi_dashboard_page2.jpg) · [Page 3 — What To Do & ROI](dashboard/screenshots/retention_roi_dashboard_page3.jpg)
 - **Walkthrough & Interview Kit:** [docs/walkthrough_and_interview_kit.md](docs/walkthrough_and_interview_kit.md)
 - **Figures:** [cohort_retention_heatmap.png](reports/figures/cohort_retention_heatmap.png) · [page1_cohort_retention_and_timing.png](reports/figures/page1_cohort_retention_and_timing.png) · [page2_funnel_and_drivers.png](reports/figures/page2_funnel_and_drivers.png) · [page3_rfm_ltv_and_roi.png](reports/figures/page3_rfm_ltv_and_roi.png)
 
