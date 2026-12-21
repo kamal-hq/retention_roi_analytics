@@ -112,6 +112,7 @@ ALLOWED_SQL_TABLES: frozenset[str] = frozenset(
     | set(STAR_SCHEMA_TABLES)
     | set(ANALYTICS_MART_TABLES)
     | set(ECONOMICS_MART_TABLES)
+    | {"mart_churn_risk_summary"}
 )
 
 

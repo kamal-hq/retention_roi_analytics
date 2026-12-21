@@ -92,6 +92,30 @@ def export_powerbi_csvs(
         cat_path = out_dir / "mart_category_repeat_rates.csv"
         cat_df.to_csv(cat_path, index=False)
         counts[cat_path.name] = int(len(cat_df))
+
+        conn.execute("DROP TABLE IF EXISTS mart_churn_risk_summary;")
+        conn.execute(
+            """
+            CREATE TABLE mart_churn_risk_summary AS
+            SELECT
+                churn_risk_tier,
+                rfm_segment,
+                COUNT(*) AS customer_count,
+                ROUND(SUM(monetary_brl), 2) AS total_monetary_brl,
+                ROUND(AVG(churn_risk_score), 4) AS avg_churn_risk_score
+            FROM mart_customer_churn_risk
+            GROUP BY churn_risk_tier, rfm_segment;
+            """
+        )
+        conn.commit()
+
+        churn_summary_df = pd.read_sql_query(
+            f"SELECT * FROM {validate_sql_identifier('mart_churn_risk_summary')} ORDER BY churn_risk_tier, rfm_segment",
+            conn,
+        )
+        churn_summary_path = out_dir / "mart_churn_risk_summary.csv"
+        churn_summary_df.to_csv(churn_summary_path, index=False)
+        counts[churn_summary_path.name] = int(len(churn_summary_df))
     finally:
         conn.close()
 
