@@ -251,6 +251,7 @@ def test_phase5_deliverables_export_csvs_and_render_charts(tmp_path: Path) -> No
         "mart_second_purchase_funnel.csv",
         "mart_reorder_timing_buckets.csv",
         "mart_customer_churn_risk.csv",
+        "mart_churn_risk_summary.csv",
         "mart_segment_ltv.csv",
         "mart_campaign_scenarios.csv",
         "mart_roi_sensitivity.csv",
@@ -261,6 +262,11 @@ def test_phase5_deliverables_export_csvs_and_render_charts(tmp_path: Path) -> No
         fpath = export_dir / fname
         assert fpath.is_file()
         assert res["export_counts"][fname] > 0
+
+    churn_summary = pd.read_csv(export_dir / "mart_churn_risk_summary.csv")
+    assert len(churn_summary) <= 28
+    assert "customer_unique_id" not in churn_summary.columns
+    assert int(churn_summary["customer_count"].sum()) == 60
 
     assert len(res["chart_paths"]) == 3
     for chart_str in res["chart_paths"]:

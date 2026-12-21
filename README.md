@@ -60,7 +60,7 @@ Using empirical 2nd+ order AOV (**`R$ 122.89`**) and an explicit **`30%` assumed
 - **Executive Decision Memo:** [docs/decision_memo.md](docs/decision_memo.md)
 - **Live-Formula ROI Simulator:** [reports/campaign_roi_simulator.xlsx](reports/campaign_roi_simulator.xlsx)
 - **Power BI 3-Page Dashboard:** [dashboard/retention_roi_dashboard.pbix](dashboard/retention_roi_dashboard.pbix) · [dashboard/retention_roi_dashboard.pdf](dashboard/retention_roi_dashboard.pdf) · [Blueprint](dashboard/powerbi_blueprint.md)
-- **Power BI Screenshots:** [Page 1 — The Problem](dashboard/screenshots/retention_roi_dashboard_page1.png) · [Page 2 — Why Customers Leave](dashboard/screenshots/retention_roi_dashboard_page2.png) · [Page 3 — What To Do & ROI](dashboard/screenshots/retention_roi_dashboard_page3.png)
+- **Power BI Screenshots:** [Page 1 — The Problem](dashboard/screenshots/retention_roi_dashboard_page1.jpg) · [Page 2 — Why Customers Leave](dashboard/screenshots/retention_roi_dashboard_page2.jpg) · [Page 3 — What To Do & ROI](dashboard/screenshots/retention_roi_dashboard_page3.jpg)
 - **Walkthrough & Interview Kit:** [docs/walkthrough_and_interview_kit.md](docs/walkthrough_and_interview_kit.md)
 - **Figures:** [cohort_retention_heatmap.png](reports/figures/cohort_retention_heatmap.png) · [page1_cohort_retention_and_timing.png](reports/figures/page1_cohort_retention_and_timing.png) · [page2_funnel_and_drivers.png](reports/figures/page2_funnel_and_drivers.png) · [page3_rfm_ltv_and_roi.png](reports/figures/page3_rfm_ltv_and_roi.png)
 
@@ -85,7 +85,8 @@ python -m pytest -v
 
 ## Dataset & Attribution
 - **Dataset:** Brazilian E-Commerce Public Dataset by Olist (Kaggle: `olistbr/brazilian-ecommerce`).
-- **License:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution-NonCommercial-ShareAlike 4.0 International). Raw CSV files and local SQLite databases are not redistributed in this repository.
+- **License:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution-NonCommercial-ShareAlike 4.0 International) — applies to both the dataset and derived outputs. Raw CSV files, SQLite databases, and `dashboard/exports/` are **not included** in this repository.
+- **Compliance & Audit Docs:** [Privacy Policy](docs/compliance/privacy_policy.md) · [Terms of Service](docs/compliance/terms_of_service.md) · [Licenses & Attribution](docs/compliance/licenses_and_attribution.md) · [PBIX Aggregation Proposal](proposals/pbix_aggregated_only_plan.md) · [Security Audit](SECURITY_AUDIT.md)
 
 ---
 
